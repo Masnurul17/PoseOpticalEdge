@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+# data dan file besar yang tidak dirilis
+work_*/
+results_*/
+logs_raw/
+*.mp4
+*.avi
+*.engine
+*.onnx
+yolo26*.pt
+# lingkungan lokal
+.venv/
+.ipynb_checkpoints/
