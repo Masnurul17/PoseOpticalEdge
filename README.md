@@ -10,7 +10,7 @@ PoseOptical-Edge detects falls in the home with a camera node (Jetson Orin Nano)
 
 This repository contains the code, the checkpoints, the result files, and the device measurements for the **Le2i** fall dataset.
 
-![Method overview](docs/overview.png)
+![Method overview](overview.png)
 
 ---
 
@@ -33,7 +33,7 @@ Test part: 86 videos with 76 falls from the Coffee room and Home scenes. All lea
 
 ## 1. Accuracy on Le2i
 
-![Le2i accuracy](docs/le2i_accuracy.png)
+![Le2i accuracy](le2i_accuracy.png)
 
 **(a)** Frame-level AUROC of every seed for each part of the scorer. **(b)** Video-level accuracy, recall, and specificity of the full scorer as the conformal level α of the decision threshold varies; α = 0.1 is used throughout.
 
@@ -76,7 +76,7 @@ The rates are measured on the 91 windows of the Le2i test videos without a fall.
 
 ## 2. Device–edge collaboration
 
-![Network deployment](docs/network.png)
+![Network deployment](network.png)
 
 | Strategy (simulation, 3 seeds) | Event recall | False alarms / h | Offloaded | Uplink (kB/h) | Time to alert (s) |
 |---|---|---|---|---|---|
@@ -87,7 +87,7 @@ The rates are measured on the 91 windows of the Le2i test videos without a fall.
 
 False alarms per hour are computed over the 0.144 h of normal activity in the test part, so one alarm counts as 6.9 per hour.
 
-![Fate of every fall](docs/le2i_fall_outcome.png)
+![Fate of every fall](le2i_fall_outcome.png)
 
 Where each of the 76 test falls is decided, per seed: missed by the node, alerted directly, confirmed by the gateway, or rejected by the gateway.
 
@@ -103,7 +103,7 @@ Where each of the 76 test falls is decided, per seed: missed by the node, alerte
 | Messages sent / lost | 208 / 0 | 209 / 0 |
 | Uplink | 9,388 kB/h | 9,330 kB/h |
 
-![Qualitative examples on Le2i](docs/qual_le2i.png)
+![Qualitative examples on Le2i](qual_le2i.png)
 
 ---
 
@@ -122,13 +122,13 @@ Where each of the 76 test falls is decided, per seed: missed by the node, alerte
 | CM-SSM | 36,930 | 0.00013 per frame |
 | Gateway verifier (bidirectional CM-SSM) | — | 255.7 ms per window on the AGX Orin CPU |
 
-![Node cost and uplink](docs/node_cost_uplink.png)
+![Node cost and uplink](node_cost_uplink.png)
 
 ### Scorer cost against other skeleton-based methods
 
 Each method runs with its official code and test settings on the Orin Nano GPU (15-W mode, PyTorch), one person, one window per frame. The pose front-end is the same for all methods and is not included.
 
-![Scorer cost](docs/scorer_cost.png)
+![Scorer cost](scorer_cost.png)
 
 | Scorer | Parameters | MFLOPs / frame | ms / frame | Power (W) | Energy above idle (mJ / frame) |
 |---|---|---|---|---|---|
